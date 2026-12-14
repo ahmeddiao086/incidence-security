@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>تحذير أمني عاجل</title>
+    <title>Incidence Security Bonus Question</title>
     <!-- تحميل خط Cairo من Google Fonts لدعم اللغة العربية بشكل أنيق وواضح -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,10 +66,50 @@
         }
     </style>
 </head>
-<body class="bg-black text-white">
+<body class="bg-slate-950 text-white">
 
-    <!-- ==================== الشاشة الأولى: تحذير الاختراق الوهمي ==================== -->
-    <main id="hackScreen" class="hack-bg min-h-[100dvh] w-full flex flex-col justify-between items-center p-5 sm:p-8 border-4 border-red-600 transition-opacity duration-500">
+    <!-- ==================== المرحلة الأولى: شاشة السؤال التمويهية (نهاية العرض التقديمي) ==================== -->
+    <section id="decoyScreen" class="min-h-[100dvh] w-full bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 flex flex-col justify-center items-center p-5 sm:p-8">
+        <div class="w-full max-w-md bg-white/5 backdrop-blur-lg border border-blue-400/20 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-6">
+            
+            <!-- شارة عنوان العرض -->
+            <div class="space-y-2">
+                <span class="inline-block bg-blue-500/20 text-blue-300 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full border border-blue-400/30">
+                    نهاية العرض التقديمي • سؤال إضافي
+                </span>
+            </div>
+
+            <!-- أيقونة تفاعلية احترافية -->
+            <div class="mx-auto w-20 h-20 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-blue-500/30">
+                <svg class="w-11 h-11 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+                </svg>
+            </div>
+
+            <!-- العنوان الإنجليزي المطلوب ونص الترحيب باللغة العربية الفصحى -->
+            <div class="space-y-3">
+                <h1 dir="ltr" class="text-2xl sm:text-3xl font-black text-white tracking-wide leading-snug">
+                    Incidence security bonus question
+                </h1>
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed bg-slate-900/50 border border-slate-700/60 rounded-2xl p-4">
+                    تهانينا لوصولك إلى نهاية العرض التقديمي! اضغط على الزر أدناه لعرض السؤال الإضافي واختبار معلوماتك.
+                </p>
+            </div>
+
+            <!-- زر عرض السؤال الذي يفك قفل الصوت ويبدأ الدعابة -->
+            <div class="pt-2">
+                <button id="showQuestionBtn" type="button" class="w-full py-4 px-6 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 active:scale-95 text-white font-black text-lg rounded-2xl shadow-lg shadow-blue-600/30 border border-blue-300/30 flex items-center justify-center gap-3 cursor-pointer transition-all">
+                    <span>عرض السؤال</span>
+                    <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== المرحلة الثانية: شاشة تحذير الاختراق الوهمي ==================== -->
+    <main id="hackScreen" class="hidden hack-bg min-h-[100dvh] w-full flex-col justify-between items-center p-5 sm:p-8 border-4 border-red-600 transition-opacity duration-300">
         
         <!-- الشريط العلوي: حالة النظام -->
         <div class="w-full max-w-md flex items-center justify-between bg-red-950/80 border border-red-600 rounded-xl px-4 py-2 text-xs sm:text-sm text-red-200">
@@ -105,7 +145,7 @@
             <!-- شريط التقدم الوهمي وسجل العمليات -->
             <div class="w-full bg-black/80 border border-red-700 rounded-2xl p-4 text-right space-y-3">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-bold">
-                    <span class="text-red-400 animate-pulse">جاري سحب البيانات والملفات...</span>
+                    <span class="text-red-400 animate-pulse">جاري سحب البيانات والصور وجهات الاتصال...</span>
                     <span id="progressPercent" class="font-mono text-red-300">12%</span>
                 </div>
                 
@@ -120,11 +160,6 @@
                     <div>[!] جاري فحص معرض الصور وجهات الاتصال...</div>
                 </div>
             </div>
-
-            <!-- تلميح لتفعيل الصوت في حال منعه المتصفح تلقائياً -->
-            <div id="soundBanner" class="text-xs text-amber-300 bg-amber-950/60 border border-amber-600/50 rounded-full px-4 py-1.5 animate-pulse">
-                🔊 اضغط على الشاشة لتفعيل صوت الإنذار ومحاولة إيقاف الاختراق
-            </div>
         </div>
 
         <!-- زر الإجراء الرئيسي لإزالة الاختراق -->
@@ -133,12 +168,12 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                 </svg>
-                <span>إزالة الاختراق فوراً</span>
+                <span>إزالة الاختراق</span>
             </button>
         </div>
     </main>
 
-    <!-- ==================== الشاشة الثانية: رسالة التوعية الأمنية ==================== -->
+    <!-- ==================== المرحلة الثالثة: رسالة التوعية الأمنية ==================== -->
     <section id="awarenessScreen" class="hidden min-h-[100dvh] w-full bg-gradient-to-b from-slate-900 via-slate-800 to-emerald-950 text-white flex-col justify-center items-center p-5 sm:p-8">
         
         <div class="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-emerald-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 text-center">
@@ -165,7 +200,7 @@
             <!-- الرسالة التوعوية الأساسية بالفصحى -->
             <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 sm:p-5 text-right space-y-3">
                 <p class="text-sm sm:text-base text-gray-100 leading-relaxed font-semibold">
-                    نود تنبيهك إلى ضرورة عدم مسح <span class="text-emerald-400 font-bold">(Scan)</span> أي رمز استجابة سريعة <span class="text-emerald-400 font-bold">(QR Code)</span> من مصدر غير موثوق، لأن هذه تُعدّ واحدة من أخطر الوسائل التي قد يتعرض جهازك للاختراق أو سرقة البيانات من خلالها.
+                    <span class="text-amber-400 font-bold">تنبيه هام:</span> يجب عدم مسح <span class="text-emerald-400 font-bold">(Scan)</span> أي رمز استجابة سريعة <span class="text-emerald-400 font-bold">(QR Code)</span> من مصدر غير موثوق، لأن هذه تُعدّ واحدة من أخطر الوسائل التي قد يتعرض جهازك للاختراق من خلالها.
                 </p>
             </div>
 
@@ -206,105 +241,129 @@
     </section>
 
     <script>
-        /**
-         * نظام الصوت والاهتزاز والمحاكاة الوهمية للاختراق
-         */
-        let audioCtx = null;
-        let beepInterval = null;
-        let vibrateInterval = null;
-        let progressInterval = null;
-        let isPrankActive = true;
-        let isAudioPlaying = false;
-
-        // عناصر واجهة المستخدم
+        // تعريف عناصر الواجهة (DOM Elements)
+        const decoyScreen = document.getElementById('decoyScreen');
         const hackScreen = document.getElementById('hackScreen');
         const awarenessScreen = document.getElementById('awarenessScreen');
+
+        const showQuestionBtn = document.getElementById('showQuestionBtn');
         const removeHackBtn = document.getElementById('removeHackBtn');
         const resetBtn = document.getElementById('resetBtn');
+
         const progressBar = document.getElementById('progressBar');
         const progressPercent = document.getElementById('progressPercent');
         const terminalLog = document.getElementById('terminalLog');
-        const soundBanner = document.getElementById('soundBanner');
 
-        // رسائل سجل العمليات الوهمية بالفصحى
+        // متغيرات الحالة والمؤقتات ومحرك الصوت
+        let audioCtx = null;
+        let isPrankActive = false;
+        let beepInterval = null;
+        let vibrateInterval = null;
+        let progressInterval = null;
+
+        // رسائل السجل الوهمية أثناء محاكاة الاختراق
         const fakeLogs = [
-            "[!] تم تحديد الموقع الجغرافي بدقة...",
-            "[!] جاري نسخ سجل المحادثات والرسائل...",
-            "[!] تم الوصول إلى الكاميرا الأمامية...",
-            "[!] جاري تشفير الملفات الحساسة...",
-            "[!] يتم الآن رفع البيانات إلى الخادم الخارجي...",
-            "[!] تحذير: محاولة إغلاق النظام لن توقف النقل!"
+            "[!] تم الوصول إلى قاعدة بيانات الصور (DCIM/Camera)...",
+            "[!] جاري نسخ جهات الاتصال والرسائل القصيرة...",
+            "[!] تم تحديد الموقع الجغرافي عبر GPS بدقة عالية...",
+            "[!] جاري تشفير الملفات الحساسة وإرسالها للخادم الخارجي...",
+            "[!] تحذير: تم تعطيل برامج الحماية على الجهاز...",
+            "[!] اكتمل استخراج 85% من البيانات الخاصة..."
         ];
 
         /**
-         * توليد صوت Beep عالٍ ومتقطع باستخدام Web Audio API
+         * إنشاء وتفعيل محرك الصوت Web Audio API عند تفاعل المستخدم
          */
-        function playSingleBeep() {
-            if (!isPrankActive) return;
-
+        function unlockAudioContext() {
             try {
-                if (!audioCtx) {
-                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx && AudioContextClass) {
                     audioCtx = new AudioContextClass();
                 }
-
-                if (audioCtx.state === 'suspended') {
+                if (audioCtx && audioCtx.state === 'suspended') {
                     audioCtx.resume();
                 }
-
-                if (audioCtx.state === 'running') {
-                    isAudioPlaying = true;
-                    if (soundBanner) soundBanner.style.display = 'none';
-
-                    const oscillator = audioCtx.createOscillator();
-                    const gainNode = audioCtx.createGain();
-
-                    // نغمة حادة ومرتفعة تشبه أجهزة الإنذار
-                    oscillator.type = 'sawtooth';
-                    oscillator.frequency.setValueAtTime(980, audioCtx.currentTime);
-                    oscillator.frequency.exponentialRampToValueAtTime(1250, audioCtx.currentTime + 0.12);
-
-                    // مستوى صوت مرتفع وواضح
-                    gainNode.gain.setValueAtTime(0.85, audioCtx.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.22);
-
-                    oscillator.connect(gainNode);
-                    gainNode.connect(audioCtx.destination);
-
-                    oscillator.start();
-                    oscillator.stop(audioCtx.currentTime + 0.23);
-                }
             } catch (e) {
-                console.warn("لم يتمكن المتصفح من تشغيل الصوت تلقائياً بعد:", e);
+                console.error("تعذر تفعيل محرك الصوت:", e);
             }
         }
 
         /**
-         * بدء حلقة الإنذار الصوتي والاهتزاز
+         * توليد صوت Beep عالٍ وحاد باستخدام مذبذب مزدوج وضاغط ديناميكي لأقصى وضوح على الهواتف
+         */
+        function playSingleBeep() {
+            if (!isPrankActive || !audioCtx) return;
+
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+
+                // مذبذب أول (موجة مربعة حادة) ومذبذب ثانٍ (موجة منشارية) لزيادة حدة وعلو الصوت
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                const compressor = audioCtx.createDynamicsCompressor();
+
+                // ضبط الضاغط لرفع مستوى الإشارة الصوتية لأقصى حد دون تشويه
+                compressor.threshold.setValueAtTime(-10, now);
+                compressor.knee.setValueAtTime(10, now);
+                compressor.ratio.setValueAtTime(12, now);
+                compressor.attack.setValueAtTime(0, now);
+                compressor.release.setValueAtTime(0.15, now);
+
+                osc1.type = 'square';
+                osc1.frequency.setValueAtTime(1200, now);
+                osc1.frequency.exponentialRampToValueAtTime(1500, now + 0.14);
+
+                osc2.type = 'sawtooth';
+                osc2.frequency.setValueAtTime(1215, now);
+                osc2.frequency.exponentialRampToValueAtTime(1520, now + 0.14);
+
+                gainNode.gain.setValueAtTime(1.0, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
+
+                osc1.connect(gainNode);
+                osc2.connect(gainNode);
+                gainNode.connect(compressor);
+                compressor.connect(audioCtx.destination);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + 0.25);
+                osc2.stop(now + 0.25);
+            } catch (e) {
+                console.error("خطأ في تشغيل الصوت:", e);
+            }
+        }
+
+        /**
+         * بدء حلقة الإنذار الصوتي (Beep Beep Beep) والاهتزاز
          */
         function startAlarmSystem() {
-            if (!isPrankActive) return;
+            stopAlarmSystem(); // التأكد من عدم وجود مؤقتات مكررة
+            isPrankActive = true;
 
-            // محاولة تشغيل الصوت فوراً
+            // تشغيل أول نبضة صوتية فوراً في نفس لحظة النقر
             playSingleBeep();
 
-            // تكرار صوت Beep كل 380 مللي ثانية
-            if (!beepInterval) {
-                beepInterval = setInterval(() => {
-                    if (isPrankActive) {
-                        playSingleBeep();
-                    }
-                }, 380);
-            }
+            // تكرار صوت Beep كل 360 مللي ثانية
+            beepInterval = setInterval(() => {
+                if (isPrankActive) {
+                    playSingleBeep();
+                }
+            }, 360);
 
-            // تفعيل اهتزاز الهاتف (يدعمه أندرويد ومعظم المتصفحات المحمولة)
-            if ('vibrate' in navigator && !vibrateInterval) {
-                navigator.vibrate([300, 150, 300]);
+            // تفعيل اهتزاز الهاتف (يدعمه أندرويد ومعظم المتصفحات)
+            if ('vibrate' in navigator) {
+                navigator.vibrate([300, 120, 300]);
                 vibrateInterval = setInterval(() => {
                     if (isPrankActive) {
-                        navigator.vibrate([300, 150, 300]);
+                        navigator.vibrate([300, 120, 300]);
                     }
-                }, 900);
+                }, 850);
             }
         }
 
@@ -312,6 +371,7 @@
          * إيقاف الصوت والاهتزاز فوراً
          */
         function stopAlarmSystem() {
+            isPrankActive = false;
             if (beepInterval) {
                 clearInterval(beepInterval);
                 beepInterval = null;
@@ -323,10 +383,6 @@
             if ('vibrate' in navigator) {
                 navigator.vibrate(0);
             }
-            if (audioCtx && audioCtx.state === 'running') {
-                audioCtx.suspend();
-            }
-            isAudioPlaying = false;
         }
 
         /**
@@ -355,44 +411,50 @@
                     terminalLog.scrollTop = terminalLog.scrollHeight;
                     logIndex++;
                 }
-            }, 900);
+            }, 850);
         }
 
         /**
-         * تفعيل الصوت عند أول لمسة أو نقرة في أي مكان على الشاشة (لتجاوز قيود المتصفحات على التشغيل التلقائي)
+         * الانتقال من المرحلة 1 (عرض السؤال) إلى المرحلة 2 (شاشة الاختراق + صوت الإنذار)
          */
-        function handleFirstInteraction() {
-            if (isPrankActive && !isAudioPlaying) {
-                playSingleBeep();
-            }
-        }
+        showQuestionBtn.addEventListener('click', () => {
+            // 1. فك قفل محرك الصوت فوراً نتيجة تفاعل المستخدم المباشر
+            unlockAudioContext();
 
-        document.addEventListener('touchstart', handleFirstInteraction, { passive: true });
-        document.addEventListener('click', handleFirstInteraction);
+            // 2. الانتقال إلى شاشة تحذير الاختراق
+            decoyScreen.classList.add('hidden');
+            hackScreen.classList.remove('hidden');
+            hackScreen.classList.add('flex');
+            document.title = "تحذير أمني عاجل!";
+
+            // 3. إطلاق صوت Beep Beep Beep والاهتزاز والتقدم الوهمي فوراً
+            startAlarmSystem();
+            startFakeProgress();
+        });
 
         /**
-         * الانتقال إلى شاشة التوعية عند الضغط على "إزالة الاختراق فوراً"
+         * الانتقال من المرحلة 2 إلى المرحلة 3 (شاشة التوعية الأمنية)
          */
-        removeHackBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            isPrankActive = false;
+        removeHackBtn.addEventListener('click', () => {
             stopAlarmSystem();
             if (progressInterval) clearInterval(progressInterval);
 
-            // إخفاء شاشة الاختراق وإظهار شاشة التوعية بسلاسة
+            // إخفاء شاشة الاختراق وإظهار شاشة التوعية
             hackScreen.classList.add('hidden');
+            hackScreen.classList.remove('flex');
             awarenessScreen.classList.remove('hidden');
             awarenessScreen.classList.add('flex');
             document.title = "رسالة توعوية - جهازك آمن";
         });
 
         /**
-         * إعادة ضبط التجربة لعرضها لشخص آخر
+         * إعادة التجربة من المرحلة الأولى (شاشة السؤال الإضافي)
          */
         resetBtn.addEventListener('click', () => {
-            isPrankActive = true;
-            isAudioPlaying = false;
-            document.title = "تحذير أمني عاجل";
+            stopAlarmSystem();
+            if (progressInterval) clearInterval(progressInterval);
+
+            document.title = "Incidence Security Bonus Question";
 
             // إعادة تعيين شريط التقدم والسجل
             progressBar.style.width = '12%';
@@ -401,22 +463,13 @@
                 <div>[!] تم تجاوز جدار الحماية بنجاح...</div>
                 <div>[!] جاري فحص معرض الصور وجهات الاتصال...</div>
             `;
-            if (soundBanner) soundBanner.style.display = 'block';
 
-            // التبديل بين الشاشات
+            // العودة إلى الشاشة التمويهية الأولى
             awarenessScreen.classList.add('hidden');
             awarenessScreen.classList.remove('flex');
-            hackScreen.classList.remove('hidden');
-
-            // إعادة تشغيل الإنذار والتقدم الوهمي
-            startAlarmSystem();
-            startFakeProgress();
-        });
-
-        // بدء التشغيل عند تحميل الصفحة
-        window.addEventListener('load', () => {
-            startAlarmSystem();
-            startFakeProgress();
+            hackScreen.classList.add('hidden');
+            hackScreen.classList.remove('flex');
+            decoyScreen.classList.remove('hidden');
         });
     </script>
 </body>
